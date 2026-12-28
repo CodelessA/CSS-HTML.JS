@@ -1,5 +1,5 @@
 // ========================================
-// PROFESSIONAL CALCULATOR SYSTEM
+// SIMPLE CALCULATOR
 // ========================================
 
 // Navigation system
