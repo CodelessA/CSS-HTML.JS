@@ -4,10 +4,11 @@
    ======================================== */
 
 :root {
-  --paper: #ffffff;
+  --paper: #e8e8e8;
   --ink: #000000;
-  --muted: #666666;
-  --line: #d4d4d4;
+  --muted: #525252;
+  --field: #f1f1f1;
+  --line: #bdbdbd;
   --error: #b3261e; /* the only colour, used when something is wrong */
 
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -211,7 +212,7 @@ a {
   width: 100%;
   height: var(--control-height);
   padding: 0 0.75rem;
-  background: var(--paper);
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 4px;
   color: var(--ink);
@@ -232,7 +233,7 @@ a {
 }
 
 .input::placeholder {
-  color: #767676;
+  color: #626262;
   font-size: 0.9375rem;
 }
 
