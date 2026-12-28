@@ -8,7 +8,7 @@
   <!-- Modern fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -17,47 +17,30 @@
   <body>
   <!-- Navigation -->
   <header class="header">
-    <nav class="nav">
-      <div class="nav__brand">
-        <h1 class="nav__title">Simple Calculator</h1>
-        <p class="nav__subtitle">Harder calculations made easy</p>
-      </div>
-      
-      <div class="nav__controls">
-        <label for="nav-select" class="nav__label">Navigate</label>
-        <select id="nav-select" class="nav__select" onchange="navigateToSection(this)">
-          <option value="#hero">Home</option>
-          <option value="#basic-operations">Basic Operations</option>
-          <option value="#advanced-operations">Advanced Operations</option>
-          <option value="#trigonometry">Trigonometry</option>
-          <option value="#financial">Financial</option>
-          <option value="#statistics">Statistics</option>
-          <option value="#advanced-math">Advanced Math</option>
-          <option value="#conversions">Unit Conversions</option>
-        </select>
-        </div>
+    <div class="container header__inner">
+      <a class="brand" href="#top">Simple Calculator</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#basic-operations">Basic</a>
+        <a href="#advanced-operations">Advanced</a>
+        <a href="#trigonometry">Trigonometry</a>
+        <a href="#financial">Financial</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#advanced-math">Natural log</a>
+        <a href="#conversions">Units</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-  <!-- Hero Section -->
-  <main class="main">
-    <section id="hero" class="hero">
-      <div class="hero__content">
-        <h1 class="hero__title">Simple Calculator</h1>
-        <p class="hero__subtitle">From quick sums to mortgages and logarithms, without the hassle</p>
-        <div class="hero__features">
-          <span class="feature-tag">Basic Operations</span>
-          <span class="feature-tag">Advanced Math</span>
-          <span class="feature-tag">Trigonometry</span>
-          <span class="feature-tag">Financial</span>
-        </div>
-      </div>
-      </section>
+  <main class="main" id="top">
+    <div class="container intro">
+      <h1 class="intro__title">Harder calculations, made easy</h1>
+      <p class="intro__text">From quick sums to mortgages and logarithms. Type your numbers and press Enter.</p>
+    </div>
 
     <!-- Basic Operations -->
     <section id="basic-operations" class="section">
       <div class="container">
-        <h2 class="section__title">Basic Operations</h2>
+        <h2 class="section__title">Basic operations</h2>
         <div class="calculators-grid">
           
           <!-- Addition -->
@@ -71,13 +54,13 @@
                 <label for="number1" class="input-label">First number</label>
                 <input type="number" id="number1" class="input" placeholder="Enter number">
               </div>
-              <div class="operator">+</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="number2" class="input-label">Second number</label>
+                <span class="operator" aria-hidden="true">+</span>
                 <input type="number" id="number2" class="input" placeholder="Enter number">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateAddition()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="total-sum" class="result__value">0</span>
               </div>
@@ -95,13 +78,13 @@
                 <label for="number1M" class="input-label">First number</label>
                 <input type="number" id="number1M" class="input" placeholder="Enter number">
               </div>
-              <div class="operator">-</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="number2M" class="input-label">Second number</label>
+                <span class="operator" aria-hidden="true">−</span>
                 <input type="number" id="number2M" class="input" placeholder="Enter number">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateSubtraction()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="total-min" class="result__value">0</span>
               </div>
@@ -119,13 +102,13 @@
                 <label for="mult-num1" class="input-label">First number</label>
                 <input type="number" id="mult-num1" class="input" placeholder="Enter number">
               </div>
-              <div class="operator">×</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="mult-num2" class="input-label">Second number</label>
+                <span class="operator" aria-hidden="true">×</span>
                 <input type="number" id="mult-num2" class="input" placeholder="Enter number">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateMultiplication()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="mult-result" class="result__value">0</span>
               </div>
@@ -143,13 +126,13 @@
                 <label for="div-num1" class="input-label">Dividend</label>
                 <input type="number" id="div-num1" class="input" placeholder="Enter dividend">
               </div>
-              <div class="operator">÷</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="div-num2" class="input-label">Divisor</label>
+                <span class="operator" aria-hidden="true">÷</span>
                 <input type="number" id="div-num2" class="input" placeholder="Enter divisor">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateDivision()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="div-result" class="result__value">0</span>
               </div>
@@ -167,13 +150,13 @@
                 <label for="percent-value" class="input-label">Value</label>
                 <input type="number" id="percent-value" class="input" placeholder="Enter value">
               </div>
-              <div class="operator">%</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="percent-rate" class="input-label">Percentage</label>
+                <span class="operator" aria-hidden="true">%</span>
                 <input type="number" id="percent-rate" class="input" placeholder="Enter %">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculatePercentage()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="percent-result" class="result__value">0</span>
               </div>
@@ -187,7 +170,7 @@
     <!-- Advanced Operations -->
     <section id="advanced-operations" class="section">
       <div class="container">
-        <h2 class="section__title">Advanced Operations</h2>
+        <h2 class="section__title">Advanced operations</h2>
         <div class="calculators-grid">
           
           <!-- Exponentiation -->
@@ -201,13 +184,13 @@
                 <label for="num-pow" class="input-label">Base</label>
                 <input type="number" id="num-pow" class="input" placeholder="Enter base">
               </div>
-              <div class="operator">^</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="pow-num" class="input-label">Exponent</label>
+                <span class="operator" aria-hidden="true">^</span>
                 <input type="number" id="pow-num" class="input" placeholder="Enter exponent">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculatePower()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="total-pow" class="result__value">0</span>
               </div>
@@ -226,7 +209,7 @@
                 <input type="number" id="sqrt-num" class="input" placeholder="Enter number" min="0">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateSquareRoot()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">√<span id="sqrt-n">x</span> =</span>
                 <span id="sqrt-result" class="result__value">0</span>
               </div>
@@ -245,7 +228,7 @@
                 <input type="number" id="strong-num" class="input" placeholder="Enter number" min="0" max="170">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateFactorial()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label"><span id="n-strong">n</span>! =</span>
                 <span id="n-strongRes" class="result__value">0</span>
               </div>
@@ -263,13 +246,13 @@
                 <label for="log-value" class="input-label">Value</label>
                 <input type="number" id="log-value" class="input" placeholder="Enter value" min="0.001">
               </div>
-              <div class="operator">log</div>
-              <div class="input-group">
+              <div class="input-group input-group--operator">
                 <label for="log-base" class="input-label">Base</label>
+                <span class="operator" aria-hidden="true">log</span>
                 <input type="number" id="log-base" class="input" placeholder="Enter base" min="0.001">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateLogarithm()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Result:</span>
                 <span id="log-result" class="result__value">0</span>
               </div>
@@ -298,7 +281,7 @@
                 <input type="number" id="sin-angle" class="input" placeholder="Enter angle">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateSine()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">sin(<span id="sin-angle-display">0</span>°) =</span>
                 <span id="sin-result" class="result__value">0</span>
               </div>
@@ -317,7 +300,7 @@
                 <input type="number" id="cos-angle" class="input" placeholder="Enter angle">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateCosine()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">cos(<span id="cos-angle-display">0</span>°) =</span>
                 <span id="cos-result" class="result__value">0</span>
               </div>
@@ -336,7 +319,7 @@
                 <input type="number" id="tan-angle" class="input" placeholder="Enter angle">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateTangent()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">tan(<span id="tan-angle-display">0</span>°) =</span>
                 <span id="tan-result" class="result__value">0</span>
               </div>
@@ -350,7 +333,7 @@
     <!-- Financial -->
     <section id="financial" class="section">
       <div class="container">
-        <h2 class="section__title">Financial Calculator</h2>
+        <h2 class="section__title">Financial</h2>
         <div class="calculators-grid">
           
           <!-- Compound Interest -->
@@ -375,9 +358,9 @@
                 </div>
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateInterest()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Total Amount:</span>
-                <span id="total-amount" class="result__value">0.00 PLN</span>
+                <span id="total-amount" class="result__value">0,00 zł</span>
               </div>
             </form>
           </div>
@@ -404,9 +387,9 @@
                 </div>
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateMortgage()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Monthly Payment:</span>
-                <span id="mortgage-result" class="result__value">0.00 PLN</span>
+                <span id="mortgage-result" class="result__value">0,00 zł</span>
               </div>
             </form>
           </div>
@@ -423,9 +406,9 @@
                 <input type="text" id="irr-flows" class="input" placeholder="e.g., -1000, 300, 400, 500">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateIRR()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">IRR:</span>
-                <span id="irr-result" class="result__value">0.00%</span>
+                <span id="irr-result" class="result__value">0,00%</span>
               </div>
             </form>
           </div>
@@ -452,7 +435,7 @@
                 <input type="text" id="avg-values" class="input" placeholder="e.g., 1, 2, 3, 4, 5">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateAverage()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Average:</span>
                 <span id="avg-result" class="result__value">0</span>
               </div>
@@ -466,7 +449,7 @@
     <!-- Advanced Math -->
     <section id="advanced-math" class="section">
       <div class="container">
-        <h2 class="section__title">Advanced Mathematics</h2>
+        <h2 class="section__title">Natural logarithm</h2>
         <div class="calculators-grid">
           
           <!-- Natural Logarithm -->
@@ -481,7 +464,7 @@
                 <input type="number" id="ln-value" class="input" placeholder="Enter number" min="0.001">
               </div>
               <button type="button" class="btn btn--primary" onclick="calculateNaturalLog()">Calculate</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">ln(<span id="ln-value-display">x</span>) =</span>
                 <span id="ln-result" class="result__value">0</span>
               </div>
@@ -495,7 +478,7 @@
     <!-- Unit Conversions -->
     <section id="conversions" class="section">
       <div class="container">
-        <h2 class="section__title">Unit Conversions</h2>
+        <h2 class="section__title">Unit conversions</h2>
         <div class="calculators-grid">
           
           <!-- Length Conversions -->
@@ -510,7 +493,7 @@
                 <input type="number" id="meters-input" class="input" placeholder="Enter meters" min="0">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertMetersToFeet()">Convert to Feet</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Feet:</span>
                 <span id="meters-result" class="result__value">0</span>
               </div>
@@ -521,7 +504,7 @@
                 <input type="number" id="feet-input" class="input" placeholder="Enter feet" min="0">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertFeetToMeters()">Convert to Meters</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Meters:</span>
                 <span id="feet-result" class="result__value">0</span>
               </div>
@@ -532,7 +515,7 @@
           <div class="calculator-card">
             <h3 class="calculator__title">
               Temperature Conversion
-              <button type="button" class="help-btn" data-tooltip="Convert between Celsius, Fahrenheit, and Kelvin. Enter a value in one unit to get the equivalent in others.">?</button>
+              <button type="button" class="help-btn" data-tooltip="Convert between Celsius and Fahrenheit. Enter a value in one unit to get the equivalent in the other.">?</button>
             </h3>
             <form class="calculator__form">
               <div class="input-group">
@@ -540,9 +523,9 @@
                 <input type="number" id="celsius-input" class="input" placeholder="Enter °C" min="-273.15">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertCelsiusToFahrenheit()">Convert to Fahrenheit</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Fahrenheit:</span>
-                <span id="celsius-result" class="result__value">0°F</span>
+                <span id="celsius-result" class="result__value">0</span>
               </div>
             </form>
             <form class="calculator__form">
@@ -551,9 +534,9 @@
                 <input type="number" id="fahrenheit-input" class="input" placeholder="Enter °F" min="-459.67">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertFahrenheitToCelsius()">Convert to Celsius</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Celsius:</span>
-                <span id="fahrenheit-result" class="result__value">0°C</span>
+                <span id="fahrenheit-result" class="result__value">0</span>
               </div>
             </form>
           </div>
@@ -570,7 +553,7 @@
                 <input type="number" id="kg-input" class="input" placeholder="Enter kg" min="0">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertKilogramsToPounds()">Convert to Pounds</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Pounds:</span>
                 <span id="kg-result" class="result__value">0</span>
               </div>
@@ -581,7 +564,7 @@
                 <input type="number" id="pounds-input" class="input" placeholder="Enter lbs" min="0">
               </div>
               <button type="button" class="btn btn--primary" onclick="convertPoundsToKilograms()">Convert to Kilograms</button>
-              <div class="result">
+              <div class="result" aria-live="polite">
                 <span class="result__label">Kilograms:</span>
                 <span id="pounds-result" class="result__value">0</span>
               </div>
@@ -597,7 +580,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p class="footer__text">© 2021-2025 Made by August A. • Built with HTML, CSS and JavaScript</p>
+      <p class="footer__text">© 2021-2025 August A. Built with HTML, CSS and JavaScript.</p>
     </div>
     </footer>
 

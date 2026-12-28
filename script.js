@@ -2,16 +2,6 @@
 // SIMPLE CALCULATOR
 // ========================================
 
-// Navigation system
-function navigateToSection(selectElement) {
-  const selectedValue = selectElement.value;
-  if (selectedValue) {
-    document.querySelector(selectedValue).scrollIntoView({ 
-      behavior: 'smooth' 
-    });
-  }
-}
-
 // Universal calculator class
 class Calculator {
   constructor() {
@@ -19,11 +9,14 @@ class Calculator {
       add: (a, b) => a + b,
       subtract: (a, b) => a - b,
       multiply: (a, b) => a * b,
-      divide: (a, b) => b !== 0 ? a / b : null,
+      divide: (a, b) => {
+        if (b === 0) throw new Error("You can't divide by zero");
+        return a / b;
+      },
       power: (a, b) => Math.pow(a, b),
-      sqrt: (a) => a >= 0 ? Math.sqrt(a) : null,
+      sqrt: (a) => Math.sqrt(a),
       factorial: (a) => {
-        if (a < 0 || !Number.isInteger(a)) return null;
+        if (!Number.isInteger(a)) throw new Error('Factorial needs a whole number');
         if (a === 0 || a === 1) return 1;
         let result = 1;
         for (let i = 2; i <= a; i++) {
@@ -34,35 +27,44 @@ class Calculator {
       percentage: (value, percent) => (value * percent) / 100,
       compoundInterest: (principal, rate, years) => 
         principal * Math.pow(1 + rate / 100, years),
-      logarithm: (a, base = 10) => Math.log(a) / Math.log(base),
+      logarithm: (a, base = 10) => {
+        if (base === 1) throw new Error("The base can't be 1");
+        return Math.log(a) / Math.log(base);
+      },
       naturalLog: (a) => Math.log(a),
       sine: (a) => Math.sin(a * Math.PI / 180),
       cosine: (a) => Math.cos(a * Math.PI / 180),
-      tangent: (a) => Math.tan(a * Math.PI / 180),
+      tangent: (a) => {
+        if (Math.abs(a % 180) === 90) throw new Error(`tan ${a}° is undefined`);
+        return Math.tan(a * Math.PI / 180);
+      },
       average: (...numbers) => numbers.reduce((sum, num) => sum + num, 0) / numbers.length,
       mortgage: (principal, rate, years) => {
         const monthlyRate = rate / 100 / 12;
         const months = years * 12;
+        if (monthlyRate === 0) return principal / months;
         return principal * (monthlyRate * Math.pow(1 + monthlyRate, months)) / 
                (Math.pow(1 + monthlyRate, months) - 1);
       },
-      irr: (cashFlows, guess = 0.1) => {
-        // Simplified IRR calculation using Newton-Raphson method
-        let rate = guess;
-        for (let i = 0; i < 100; i++) {
-          let npv = 0;
-          let npvDerivative = 0;
-          
-          for (let j = 0; j < cashFlows.length; j++) {
-            const discountFactor = Math.pow(1 + rate, j);
-            npv += cashFlows[j] / discountFactor;
-            npvDerivative -= j * cashFlows[j] / (discountFactor * (1 + rate));
-          }
-          
-          if (Math.abs(npv) < 0.0001) break;
-          rate = rate - npv / npvDerivative;
+      irr: (...cashFlows) => {
+        if (!cashFlows.some(v => v < 0) || !cashFlows.some(v => v > 0)) {
+          throw new Error('Include at least one negative and one positive value');
         }
-        return rate * 100; // Return as percentage
+        const npv = rate => cashFlows.reduce((sum, v, i) => sum + v / Math.pow(1 + rate, i), 0);
+
+        // Find the first interval where NPV changes sign, then halve it
+        const points = [-0.99, -0.9, -0.5, -0.2, 0, 0.1, 0.25, 0.5, 1, 2, 5, 10, 100, 1000, 1000000];
+        const i = points.findIndex((p, n) => n > 0 && Math.sign(npv(p)) !== Math.sign(npv(points[n - 1])));
+        if (i === -1) throw new Error('No rate of return found for these cash flows');
+
+        let low = points[i - 1];
+        let high = points[i];
+        for (let step = 0; step < 200; step++) {
+          const middle = (low + high) / 2;
+          if (Math.sign(npv(middle)) === Math.sign(npv(low))) low = middle;
+          else high = middle;
+        }
+        return (low + high) / 2 * 100; // Return as percentage
       },
       // Unit conversions
       metersToFeet: (meters) => meters * 3.28084,
@@ -80,12 +82,16 @@ class Calculator {
 
   // Input validation
   validateInput(value, min = -Infinity, max = Infinity) {
+    if (String(value).trim() === '') {
+      throw new Error('Fill in every field');
+    }
     const num = Number(value);
-    if (isNaN(num)) {
-      throw new Error('Nieprawidłowa wartość liczbowa');
+    if (!Number.isFinite(num)) {
+      throw new Error(`"${value}" is not a number`);
     }
     if (num < min || num > max) {
-      throw new Error(`Wartość musi być między ${min} a ${max}`);
+      if (max === Infinity) throw new Error(`Use a value of ${min} or more`);
+      throw new Error(`Use a value from ${min} to ${max}`);
     }
     return num;
   }
@@ -93,14 +99,20 @@ class Calculator {
   // Calculate with error handling
   calculate(operation, inputs) {
     try {
+      if (inputs.length === 0) {
+        throw new Error('Enter at least one number');
+      }
       const validatedInputs = inputs.map(input => 
         this.validateInput(input.value, input.min, input.max)
       );
       
       const result = this.operations[operation](...validatedInputs);
       
-      if (result === null) {
-        throw new Error('Nieprawidłowa operacja matematyczna');
+      if (Number.isNaN(result)) {
+        throw new Error('There is no real result');
+      }
+      if (!Number.isFinite(result)) {
+        throw new Error('The result is too large');
       }
       
       return {
@@ -117,13 +129,15 @@ class Calculator {
   }
 
   // Format result for display
-  formatResult(result) {
-    if (Number.isInteger(result)) {
-      return result.toLocaleString('pl-PL');
+  formatResult(value) {
+    const number = Number(value);
+    const size = Math.abs(number);
+    // Floating point noise such as sin(180°) = 1.2e-16
+    if (size < 1e-12) return '0';
+    if (size >= 1e15 || size < 1e-6) {
+      return number.toExponential(6).replace(/\.?0+e/, 'e').replace('.', ',');
     }
-    return result.toLocaleString('pl-PL', { 
-      maximumFractionDigits: 6 
-    });
+    return number.toLocaleString('pl-PL', { maximumFractionDigits: 6 });
   }
 }
 
@@ -216,7 +230,7 @@ function calculateMultiplication() {
 function calculateDivision() {
   const inputs = [
     { value: document.getElementById("div-num1").value, min: -Infinity, max: Infinity },
-    { value: document.getElementById("div-num2").value, min: 0.001, max: Infinity }
+    { value: document.getElementById("div-num2").value, min: -Infinity, max: Infinity }
   ];
   
   const result = calculator.calculate('divide', inputs);
@@ -293,7 +307,7 @@ function calculateNaturalLog() {
 }
 
 function calculateAverage() {
-  const inputValues = document.getElementById("avg-values").value.split(',').map(v => v.trim());
+  const inputValues = document.getElementById("avg-values").value.split(',').map(v => v.trim()).filter(v => v !== '');
   const inputs = inputValues.map(value => ({ value, min: -Infinity, max: Infinity }));
   
   const result = calculator.calculate('average', inputs);
@@ -318,12 +332,15 @@ function calculateMortgage() {
 }
 
 function calculateIRR() {
-  const inputValues = document.getElementById("irr-flows").value.split(',').map(v => v.trim());
+  const inputValues = document.getElementById("irr-flows").value.split(',').map(v => v.trim()).filter(v => v !== '');
   const inputs = inputValues.map(value => ({ value, min: -Infinity, max: Infinity }));
   
   const result = calculator.calculate('irr', inputs);
   if (result.success) {
-    result.formatted = result.result.toFixed(2) + '%';
+    result.formatted = result.result.toLocaleString('pl-PL', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + '%';
   }
   displayResult('irr-result', result);
 }
@@ -387,57 +404,19 @@ function convertPoundsToKilograms() {
 function displayResult(elementId, result) {
   const element = document.getElementById(elementId);
   if (!element) return;
-  
-  if (result.success) {
-    element.textContent = result.formatted;
-    element.style.color = '#4ade80'; // Success green
-    element.classList.add('result-success');
-  } else {
-    element.textContent = result.error;
-    element.style.color = '#ef4444'; // Error red
-    element.classList.add('result-error');
-  }
-  
-  // Remove classes after animation
-  setTimeout(() => {
-    element.classList.remove('result-success', 'result-error');
-  }, 2000);
+
+  element.textContent = result.success ? result.formatted : result.error;
+  element.classList.toggle('is-set', result.success);
+  element.classList.toggle('is-error', !result.success);
 }
 
-// Input validation on keyup
-function validateInput(input) {
-  const value = input.value;
-  const num = Number(value);
-  
-  if (value === '') {
-    input.style.borderColor = '';
-    return;
-  }
-  
-  if (isNaN(num)) {
-    input.style.borderColor = '#ef4444';
-  } else {
-    input.style.borderColor = '#4ade80';
-  }
-}
-
-// Add input validation to all number inputs
-document.addEventListener('DOMContentLoaded', function() {
-  const numberInputs = document.querySelectorAll('input[type="number"], input[inputmode="numeric"]');
-  numberInputs.forEach(input => {
-    input.addEventListener('input', () => validateInput(input));
-  });
-
-  // Simple tooltip system - no complex positioning needed
-  const helpButtons = document.querySelectorAll('.help-btn');
-  
-  helpButtons.forEach(button => {
-    button.addEventListener('mouseenter', function() {
-      // Tooltip will show automatically via CSS hover
-    });
-    
-    button.addEventListener('mouseleave', function() {
-      // Tooltip will hide automatically via CSS
-    });
+// Press Enter in any field to calculate
+document.querySelectorAll('.calculator__form').forEach(form => {
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input')) {
+      event.preventDefault();
+      form.querySelector('.btn').click();
+    }
   });
 });
